@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en-AU">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#4b3fa6" />
+    <title>Online Nursing Notes</title>
+    <script type="module" crossorigin src="/nursing-app/assets/main-Dxju1H1i.js"></script>
+    <link rel="modulepreload" crossorigin href="/nursing-app/assets/ReloadPrompt-D3PGB5y8.js">
+    <link rel="modulepreload" crossorigin href="/nursing-app/assets/Quiz-46HujaBs.js">
+    <link rel="stylesheet" crossorigin href="/nursing-app/assets/ReloadPrompt-Bxgy5es-.css">
+    <link rel="stylesheet" crossorigin href="/nursing-app/assets/main-DwimKAxb.css">
+    <link rel="stylesheet" crossorigin href="/nursing-app/assets/style-CQlFkjQc.css">
+  <link rel="manifest" href="/nursing-app/manifest.webmanifest"></head>
+  <body>
+    <header class="site-header">
+      <div class="wrap header-row">
+        <div class="brand">
+          <svg
+            class="brand-mark"
+            viewBox="0 0 32 32"
+            width="40"
+            height="40"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <circle
+              class="mark-cell"
+              cx="16"
+              cy="16"
+              r="13.5"
+              stroke-width="2"
+            />
+            <circle class="mark-nucleus" cx="19.5" cy="14" r="6" />
+            <circle class="mark-dot" cx="10" cy="21" r="1.7" />
+          </svg>
+          <div>
+            <h1>Online Nursing Notes and Quizzes</h1>
+            <p class="subtitle">
+              A collection of notes and quizzes for student ENs
+            </p>
+          </div>
+        </div>
+        <button type="button" class="login-btn" id="login-open">Log in</button>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <p class="privacy-notice">
+        <strong>Notice:</strong> To ensure I follow TAFE Queensland policies and
+        privacy laws, I will limit the amount of personal study material I share
+        on this website to basic quizzes.
+      </p>
+
+      <section class="category" aria-labelledby="quizzes-heading">
+        <h2 id="quizzes-heading">Available quizzes</h2>
+        <p class="lede">Pick a topic to open its quizzes and flashcards.</p>
+
+        <ol class="topics">
+          <li>
+            <a href="topics/intro-to-chem/index.html" class="topic">
+              <h3>Introductory Chemistry</h3>
+              <ul class="subtopics">
+                <li>Elements and Atoms</li>
+              </ul>
+            </a>
+          </li>
+          <li>
+            <a href="topics/the-cell/index.html" class="topic">
+              <h3>The Cell and its Functions</h3>
+              <ul class="subtopics">
+                <li>Overview: Organisation of the Cell</li>
+                <li>Cell Structure</li>
+                <li>Functional Systems of the Cell</li>
+              </ul>
+            </a>
+          </li>
+          <!--
+            To add a topic, copy one <li> above and change the link, title and
+            subtopics. The number comes from the list order.
+          -->
+        </ol>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <p>&copy; 2026 Archimedes-314 | Personal Study Notes</p>
+      </div>
+    </footer>
+
+    <dialog id="login-dialog" aria-labelledby="login-title">
+      <div class="dialog-body">
+        <h2 id="login-title">Log in</h2>
+        <p>Log in to gain access to the hidden content.</p>
+        <div class="dialog-actions">
+          <button type="button" class="login-btn" id="login-cancel">
+            Cancel
+          </button>
+          <button type="button" class="login-btn primary" id="login-go">
+            Log in
+          </button>
+        </div>
+      </div>
+    </dialog>
+
+    <script>
+      const dialog = document.getElementById("login-dialog");
+
+      document
+        .getElementById("login-open")
+        .addEventListener("click", () => dialog.showModal());
+      document
+        .getElementById("login-cancel")
+        .addEventListener("click", () => dialog.close());
+      // A click on the dimmed backdrop lands on the <dialog> itself.
+      dialog.addEventListener("click", (e) => {
+        if (e.target === dialog) dialog.close();
+      });
+
+      document.getElementById("login-go").addEventListener("click", () => {
+        if (
+          confirm("If you do not have an approved email, this will not work.")
+        ) {
+          window.location.href = "https://nursingquizzes.pages.dev";
+        }
+      });
+    </script>
+  </body>
+</html>
